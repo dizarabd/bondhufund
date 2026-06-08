@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>বন্ধুফান্ড লটারি ড্যাশবোর্ড</title>
+    
+    <!-- PWA Meta Tags for Mobile Installation -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Inline Dynamic Manifest Link -->
+    <link rel="manifest" id="pwa-manifest">
+    
     <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
     <!-- Tailwind CSS -->
@@ -32,7 +41,7 @@
             
             <input type="password" id="pinInput" placeholder="৪ ডিজিটের পিন লিখুন" maxlength="6" class="w-full text-center tracking-widest text-2xl font-bold bg-slate-50 border border-gray-200 rounded-2xl py-3 mb-4 focus:outline-none focus:border-indigo-500">
             <button onclick="attemptLogin()" class="w-full bg-indigo-600 text-white font-bold py-3.5 rounded-2xl shadow-lg hover:bg-indigo-700 transition cursor-pointer">লগইন করুন</button>
-            <p class="text-[11px] text-gray-400 mt-4">ডিফল্ট পিন: <span class="font-bold text-indigo-500">1234</span> (লগইন করে পরিবর্তন করা যাবে)</p>
+            <p class="text-[11px] text-gray-400 mt-4">ডিফল্ট পিন: <span class="font-bold text-indigo-500">1234</span></p>
         </div>
     </div>
 
@@ -92,23 +101,20 @@
 
             <!-- Tab 1: Members Dashboard -->
             <div id="members-tab" class="tab-content space-y-4">
-                <!-- Add Member Box -->
                 <div class="bg-white p-4 rounded-2xl shadow-xs border border-gray-100">
                     <div class="flex gap-2">
                         <input type="text" id="memberName" placeholder="নতুন সদস্যের নাম..." class="flex-1 px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-indigo-500 text-sm">
                         <button onclick="addMember()" class="bg-indigo-600 text-white px-4 py-2 rounded-xl font-bold text-xs hover:bg-indigo-700 cursor-pointer">যোগ করুন</button>
                     </div>
                 </div>
-                <!-- Dynamic Members Container -->
                 <div id="memberList" class="space-y-3"></div>
             </div>
 
-            <!-- Tab 2: Winners / History Dashboard -->
+            <!-- Tab 2: Winners Dashboard -->
             <div id="history-tab" class="tab-content space-y-3 hidden">
                 <div class="bg-white p-4 rounded-2xl shadow-xs border border-gray-100">
                     <h3 class="text-sm font-bold text-gray-700 mb-3 flex items-center justify-between">
                         <span>🏆 চলতি সেমিনারের উইনারবৃন্দ</span>
-                        <span class="text-[11px] text-gray-400 font-normal">ম্যানুয়ালি ডিলিট করা সম্ভব</span>
                     </h3>
                     <ul id="historyList" class="space-y-2 max-h-96 overflow-y-auto"></ul>
                 </div>
@@ -136,7 +142,7 @@
         </main>
     </div>
 
-    <!-- ====== SINGLE MEMBER PROFILE MODAL ====== -->
+    <!-- ====== PROFILE MODAL ====== -->
     <div id="profileModal" class="fixed inset-0 bg-black/60 z-50 flex justify-center items-end sm:items-center px-0 sm:px-4 hidden">
         <div class="bg-white rounded-t-3xl sm:rounded-2xl p-5 w-full max-w-md max-h-[85vh] overflow-y-auto shadow-2xl">
             <div class="flex justify-between items-start mb-4">
@@ -153,7 +159,6 @@
                 <button onclick="closeModal('profileModal')" class="text-gray-400 hover:text-gray-600 p-1 text-xl cursor-pointer"><i class="fas fa-times"></i></button>
             </div>
 
-            <!-- Profile Summary Mini Box -->
             <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-gray-100 text-center mb-4">
                 <div>
                     <span class="text-[10px] text-gray-400 block font-bold uppercase">মোট জমা ফান্ড</span>
@@ -165,26 +170,21 @@
                 </div>
             </div>
 
-            <!-- Payment Logs Dates Statement -->
             <h4 class="text-xs font-bold text-gray-700 mb-2 flex items-center gap-1.5"><i class="fas fa-calendar-alt text-indigo-500"></i> জমার তারিখ ও সময় তালিকা</h4>
             <div id="profLogsList" class="space-y-2 max-h-48 overflow-y-auto mb-4"></div>
 
-            <!-- Danger Zone Inside Member -->
             <button id="profDeleteMemberBtn" class="w-full bg-red-50 text-red-600 border border-red-100 font-bold py-2.5 rounded-xl text-xs hover:bg-red-100 transition cursor-pointer">
                 <i class="fas fa-user-slash mr-1"></i> এই সদস্যকে সম্পূর্ণ ডিলিট করুন
             </button>
         </div>
     </div>
 
-
-    <!-- ====== DYNAMIC EFFECTS & DIALOG POPUPS ====== -->
-    <!-- 1 To 9 Draw Countdown Screen -->
+    <!-- Popups & Effects -->
     <div id="countdownOverlay" class="fixed inset-0 bg-slate-950/95 z-50 flex flex-col justify-center items-center text-white hidden">
         <p class="text-indigo-400 font-bold tracking-widest text-xs uppercase mb-3 animate-pulse">ড্র কাউন্টডাউন চলছে...</p>
         <div id="countdownNumber" class="text-8xl font-extrabold text-yellow-400 countdown-scale drop-shadow-md">1</div>
     </div>
 
-    <!-- Premium Custom Winner Popup -->
     <div id="winnerModal" class="fixed inset-0 bg-black/70 z-50 flex justify-center items-center px-4 hidden">
         <div class="bg-gradient-to-b from-white to-amber-50 rounded-3xl p-6 w-full max-w-xs text-center shadow-2xl border-2 border-yellow-400 relative">
             <div class="mx-auto flex items-center justify-center h-14 w-14 bg-yellow-100 rounded-full mb-3 animate-bounce">
@@ -193,12 +193,10 @@
             <h2 class="text-md font-extrabold text-amber-700 tracking-wide uppercase mb-1">🎉 লটারি বিজয়ী 🎉</h2>
             <p id="winnerModalSeminar" class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full inline-block mb-4"></p>
             <div class="bg-indigo-600 text-white p-3.5 rounded-xl font-bold text-xl my-2 shadow-md">👑 <span id="winnerModalName"></span></div>
-            <p class="text-[11px] text-gray-400 mb-5">সদস্য চলতি সেমিনারে আর ড্র পুল-এ অন্তর্ভুক্ত হবেন না।</p>
             <button onclick="closeModal('winnerModal')" class="w-full bg-indigo-600 text-white font-bold py-2.5 rounded-xl shadow-md hover:bg-indigo-700 cursor-pointer">বন্ধ করুন</button>
         </div>
     </div>
 
-    <!-- Alert Dialog Modal -->
     <div id="messageModal" class="fixed inset-0 bg-black/50 z-50 flex justify-center items-center px-4 hidden">
         <div class="bg-white rounded-2xl p-5 w-full max-w-xs text-center shadow-2xl">
             <div id="modalIcon" class="mx-auto flex items-center justify-center h-10 w-10 rounded-full mb-3"><i id="modalIconClass" class="fas text-md"></i></div>
@@ -208,7 +206,6 @@
         </div>
     </div>
 
-    <!-- Confirmation Decision Dialog -->
     <div id="confirmModal" class="fixed inset-0 bg-black/50 z-50 flex justify-center items-center px-4 hidden">
         <div class="bg-white rounded-2xl p-5 w-full max-w-xs text-center shadow-2xl">
             <div class="mx-auto flex items-center justify-center h-10 w-10 rounded-full bg-red-100 text-red-600 mb-3"><i class="fas fa-exclamation-triangle text-md"></i></div>
@@ -221,16 +218,82 @@
         </div>
     </div>
 
-
-    <!-- ====== APP ENGINE JAVASCRIPT ====== -->
+    <!-- ====== APP JAVASCRIPT LOGIC ====== -->
     <script>
-        // Core State Engine
+        // --- 1. INTEGRATED INLINE PWA SETUP (MANIFEST & SERVICE WORKER) ---
+        const manifestObj = {
+            "name": "BondhuFund Lottery Dashboard",
+            "short_name": "BondhuFund",
+            "description": "বন্ধুদের লটারি ও ফান্ড ট্র্যাকিং মোবাইল অ্যাপ",
+            "start_url": ".",
+            "display": "standalone",
+            "background_color": "#f8fafc",
+            "theme_color": "#4f46e5",
+            "orientation": "portrait-primary",
+            "icons": [
+                {
+                    "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%234f46e5%22 rx=%2220%22/><text y=%22.75em%22 x=%225%22 font-size=%2265%22>👑</text></svg>",
+                    "sizes": "192x192",
+                    "type": "image/svg+xml"
+                },
+                {
+                    "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%234f46e5%22 rx=%2220%22/><text y=%22.75em%22 x=%225%22 font-size=%2265%22>👑</text></svg>",
+                    "sizes": "512x512",
+                    "type": "image/svg+xml"
+                }
+            ]
+        };
+        
+        // Inject Manifest
+        const manifestStr = JSON.stringify(manifestObj);
+        document.getElementById('pwa-manifest').setAttribute('href', 'data:application/json;charset=utf-8,' + encodeURIComponent(manifestStr));
+
+        // Inline Service Worker Blueprint
+        if ('serviceWorker' in navigator) {
+            const swCode = `
+                const CACHE_NAME = 'bondhufund-single-cache-v2';
+                const ASSETS = [
+                    '.',
+                    'index.html',
+                    'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4',
+                    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
+                    'https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js'
+                ];
+
+                self.addEventListener('install', e => {
+                    e.waitUntil(
+                        caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+                    );
+                });
+
+                self.addEventListener('activate', e => {
+                    e.waitUntil(
+                        caches.keys().then(keys => Promise.all(keys.map(k => k !== CACHE_NAME ? caches.delete(k) : null)))
+                    );
+                });
+
+                self.addEventListener('fetch', e => {
+                    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+                });
+            `;
+            
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register(swUrl, { scope: './' })
+                    .then(reg => console.log('Single-File PWA Service Worker Registered!'))
+                    .catch(err => console.log('Service Worker registration failed: ', err));
+            });
+        }
+
+        // --- 2. CORE APP LOGIC ---
         let state = JSON.parse(localStorage.getItem('bondhuFundStateV2')) || {
             appPin: '1234',
             isAuthenticated: false,
-            members: [],         // { id, name, totalPaid, winCount, deposits: [ {id, amount, dateStr} ] }
+            members: [],
             currentSeminar: 1,
-            winnersThisRound: [] // Array of member IDs who won in this current round
+            winnersThisRound: []
         };
 
         let activeProfileMemberId = null;
@@ -240,7 +303,6 @@
             render();
         }
 
-        // --- AUTHENTICATION MODULE ---
         function checkAuth() {
             if (!state.isAuthenticated) {
                 document.getElementById('loginScreen').classList.remove('hidden');
@@ -279,7 +341,6 @@
             showAlert('পিন সফল', 'সিকিউরিটি পিন কোড সফলভাবে পরিবর্তন করা হয়েছে।');
         }
 
-        // --- POPUP SYSTEM HELPERS ---
         function showAlert(title, desc, type = 'success') {
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalDesc').innerText = desc;
@@ -299,7 +360,6 @@
             document.getElementById(id).classList.add('hidden');
         }
 
-        // --- MEMBERS AND PAYMENT MANAGEMENT ---
         function addMember() {
             const nameInput = document.getElementById('memberName');
             const name = nameInput.value.trim();
@@ -332,13 +392,12 @@
                 });
 
                 saveState();
-                if(document.getElementById('profileModal').classList.contains('hidden') === false) {
-                    openProfile(memberId); // Refresh profile dialog view if open
+                if(!document.getElementById('profileModal').classList.contains('hidden')) {
+                    openProfile(memberId);
                 }
             }
         }
 
-        // Delete Individual Deposit Log Entry
         function deleteDeposit(memberId, depositId) {
             const member = state.members.find(m => m.id === memberId);
             if (member) {
@@ -347,12 +406,11 @@
                     member.totalPaid -= member.deposits[depIndex].amount;
                     member.deposits.splice(depIndex, 1);
                     saveState();
-                    openProfile(memberId); // Refresh
+                    openProfile(memberId);
                 }
             }
         }
 
-        // --- MEMBER PROFILE (VIEW, EDIT, DELETE) ---
         function openProfile(memberId) {
             const member = state.members.find(m => m.id === memberId);
             if (!member) return;
@@ -364,7 +422,7 @@
             document.getElementById('profWinCount').innerText = member.winCount + ' বার';
             
             const hasWonThisRound = state.winnersThisRound.includes(memberId);
-            document.getElementById('profStatus').innerText = hasWonThisRound ? '상태: চলতি সেমিনারে উইনার' : '상태: লটারির জন্য অপেক্ষমান';
+            document.getElementById('profStatus').innerText = hasWonThisRound ? 'অবস্থা: চলতি সেমিনারে উইনার' : 'অবস্থা: লটারির জন্য অপেক্ষমান';
 
             const logsList = document.getElementById('profLogsList');
             logsList.innerHTML = '';
@@ -385,7 +443,6 @@
                 `;
             });
 
-            // Set up member delete inside profile
             document.getElementById('profDeleteMemberBtn').onclick = function() {
                 closeModal('profileModal');
                 document.getElementById('confirmModalDesc').innerText = `আপনি কি নিশ্চিতভাবে "${member.name}" এর সম্পূর্ণ ডাটা ডিলিট করতে চান?`;
@@ -416,10 +473,8 @@
             }
         }
 
-        // --- CORE LOTTERY DRAW ENGINE ---
         function startLotterySequence() {
             if (state.members.length === 0) return showAlert('দুঃখিত', 'লটারি ড্র করার জন্য তালিকায় কোনো সদস্য নেই!', 'error');
-
             const eligibleMembers = state.members.filter(m => !state.winnersThisRound.includes(m.id));
 
             if (eligibleMembers.length === 0) {
@@ -465,7 +520,6 @@
             saveState();
         }
 
-        // Delete Single Entry from Winners List
         function removeWinnerFromList(winnerId) {
             state.winnersThisRound = state.winnersThisRound.filter(id => id !== winnerId);
             const member = state.members.find(m => m.id === winnerId);
@@ -473,12 +527,11 @@
                 member.winCount -= 1;
             }
             saveState();
-            showAlert('উইনার ডিলিট', 'উইনার লিস্ট থেকে নাম মুছে ফেলা হয়েছে। এখন সে আবার ড্র-তে সুযোগ পাবে।', 'error');
+            showAlert('উইনার ডিলিট', 'উইনার লিস্ট থেকে নাম মুছে ফেলা হয়েছে।', 'error');
         }
 
-        // Seminar Reset Only
         function confirmResetSeminar() {
-            document.getElementById('confirmModalDesc').innerText = "চলতি সেমিনারের উইনার লিস্ট ক্লিয়ার করে সেমিনার সংখ্যা ১-এ রিসেট করতে চান? (মেম্বার ও ফান্ডের টাকা সেফ থাকবে)";
+            document.getElementById('confirmModalDesc').innerText = "চলতি সেমিনারের উইনার লিস্ট ক্লিয়ার করে সেমিনার সংখ্যা ১-এ রিসেট করতে চান?";
             document.getElementById('confirmModal').classList.remove('hidden');
             document.getElementById('confirmSubmitBtn').onclick = function() {
                 state.currentSeminar = 1;
@@ -489,7 +542,6 @@
             };
         }
 
-        // Complete Factory Hard Reset
         function confirmFullReset() {
             document.getElementById('confirmModalDesc').innerText = "অ্যাপের মেম্বার ডাটা, পেমেন্ট লগ, এবং উইনার লিস্ট সব পার্মানেন্টলি ডিলিট হবে!";
             document.getElementById('confirmModal').classList.remove('hidden');
@@ -502,7 +554,6 @@
             };
         }
 
-        // --- INTERFACE TAB NAVIGATION ---
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -513,7 +564,6 @@
             document.getElementById('btn-' + tabId).classList.add('bg-white', 'text-indigo-600', 'shadow-xs');
         }
 
-        // --- DATA RENDERING UI FACTORY ---
         function render() {
             document.getElementById('seminarBadge').innerText = `সেমিনার: ${state.currentSeminar}`;
             document.getElementById('totalMembers').innerText = `${state.members.length} জন`;
@@ -521,7 +571,6 @@
             const remainingCount = state.members.length - state.winnersThisRound.length;
             document.getElementById('remainingLottery').innerText = `${remainingCount} জন`;
 
-            // Render Tab 1: Member Cards List
             const memberListHTML = document.getElementById('memberList');
             memberListHTML.innerHTML = '';
 
@@ -534,7 +583,6 @@
                 memberListHTML.innerHTML += `
                     <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-xs flex flex-col gap-3">
                         <div class="flex justify-between items-center">
-                            <!-- Clickable Name to Open Profile View Box -->
                             <div onclick="openProfile('${member.id}')" class="flex items-center gap-3 cursor-pointer group flex-1">
                                 <div class="h-9 w-9 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center font-bold text-sm group-hover:bg-indigo-600 group-hover:text-white transition">
                                     ${member.name.charAt(0)}
@@ -550,7 +598,6 @@
                                 </div>
                             </div>
                         </div>
-                        
                         <div class="flex justify-between items-center bg-slate-50 px-3 py-2 rounded-xl border border-gray-100 text-xs">
                             <div class="text-gray-500">ফান্ড: <span class="font-bold text-indigo-600 text-sm">${member.totalPaid}৳</span></div>
                             <button onclick="depositMoney('${member.id}')" class="bg-indigo-600 text-white h-7 px-3 rounded-lg font-bold hover:bg-indigo-700 transition shadow-xs flex items-center gap-1 cursor-pointer">
@@ -561,7 +608,6 @@
                 `;
             });
 
-            // Render Tab 2: Winners Dashboard List
             const historyListHTML = document.getElementById('historyList');
             historyListHTML.innerHTML = '';
 
@@ -581,7 +627,7 @@
                                 <span class="bg-emerald-600 text-white font-bold px-2 py-0.5 rounded text-[10px]">
                                     ${arr.length - index} নং ড্র
                                 </span>
-                                <button onclick="removeWinnerFromList('${winnerId}')" class="text-gray-300 hover:text-red-500 p-1 cursor-pointer" title="উইনার লিস্ট থেকে মুছুন">
+                                <button onclick="removeWinnerFromList('${winnerId}')" class="text-gray-300 hover:text-red-500 p-1 cursor-pointer">
                                     <i class="fas fa-trash-alt"></i>
                                 </button>
                             </div>
@@ -591,7 +637,6 @@
             });
         }
 
-        // Fire Check Auth on Initial Application Load Mount
         window.onload = checkAuth;
     </script>
 </body>
